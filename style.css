@@ -1,0 +1,345 @@
+/*
+Go Digitalist XYZ Website
+
+Copyright (C) 2026-2027 Go Digitalist XYZ Authors
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published
+by the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+*/
+:root {
+  color-scheme: light;
+  --ink: #171a16;
+  --muted: #60685d;
+  --green: #55d400;
+  --green-dark: #327d00;
+  --paper: #f7f9f4;
+  --line: #dce5d5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: var(--green-dark);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: #205200;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--green-dark);
+  outline-offset: 4px;
+}
+
+.site-header,
+main,
+.site-footer {
+  width: min(100% - 3rem, 1080px);
+  margin-inline: auto;
+}
+
+.site-header {
+  padding-block: 2rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--ink);
+  font-size: 1.1rem;
+  font-weight: 750;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.brand img {
+  display: block;
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.header-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.7rem;
+}
+
+.language-switch {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem;
+}
+
+.language-switch a {
+  padding: 0.3rem 0.55rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.language-switch a:hover,
+.language-switch a[aria-current="true"] {
+  background: #e8f5df;
+  color: var(--green-dark);
+}
+
+.site-nav a {
+  padding: 0.55rem 0.8rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  background: #e8f5df;
+  color: var(--green-dark);
+}
+
+main {
+  flex: 1;
+  padding-block: clamp(3rem, 8vw, 6.5rem);
+}
+
+.intro {
+  max-width: 820px;
+  margin-bottom: clamp(3rem, 8vw, 6rem);
+}
+
+.eyebrow {
+  margin: 0 0 0.65rem;
+  color: var(--green-dark);
+  font-size: 0.77rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 790px;
+  margin-bottom: 1.25rem;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+
+h2 {
+  margin-bottom: 0.85rem;
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.intro > p:last-child,
+.mission p:last-child,
+.resource p:last-child {
+  max-width: 790px;
+  margin-bottom: 0;
+  color: #3e453b;
+  font-size: clamp(1.05rem, 1.7vw, 1.2rem);
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.mission,
+.resource {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-block: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.section-mark {
+  display: inline-grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  place-items: center;
+  border: 1px solid #b5d89d;
+  border-radius: 50%;
+  color: var(--green-dark);
+  font-size: 0.8rem;
+  font-weight: 750;
+}
+
+.mission > div:last-child {
+  max-width: 790px;
+}
+
+.callout {
+  margin-top: clamp(2rem, 6vw, 4.5rem);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-left: 5px solid var(--green);
+  background: #edf5e8;
+}
+
+.callout p {
+  margin-bottom: 0.6rem;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-weight: 700;
+}
+
+.text-link {
+  font-weight: 700;
+}
+
+.resource-list {
+  max-width: 900px;
+}
+
+.repository-section {
+  max-width: 900px;
+  margin-bottom: 3rem;
+}
+
+.repository-section h2 {
+  margin-bottom: 1rem;
+}
+
+.repository-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.repository-links a {
+  display: block;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.repository-links a:hover {
+  border-color: #b5d89d;
+  background: #e8f5df;
+}
+
+.resource h2 {
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  overflow-wrap: anywhere;
+}
+
+.resource p:last-child {
+  font-size: 1rem;
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.5rem 2rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a {
+  font-weight: 700;
+}
+
+@media (max-width: 650px) {
+  .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .header-actions {
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .language-switch {
+    align-self: flex-end;
+  }
+
+  .site-nav {
+    width: 100%;
+  }
+
+  .brand img {
+    width: 62px;
+    height: 62px;
+  }
+
+  .site-nav {
+    width: 100%;
+  }
+
+  .site-nav a {
+    padding-inline: 0.65rem;
+  }
+
+  .mission,
+  .resource {
+    grid-template-columns: 2.7rem minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .site-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
